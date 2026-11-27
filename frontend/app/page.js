@@ -13,6 +13,7 @@ import {
 
 import { apiRequest } from "../lib/api";
 import { useState, useEffect } from "react";
+import ThemeToggle from "./components/ThemeToggle";
 
 const navigation = [
   { label: "Overview", icon: LayoutDashboard },
@@ -361,6 +362,9 @@ export default function Dashboard() {
         <main className="min-w-0 flex-1">
 
           {/* TOPBAR */}
+
+          {/* THEME TOGGLE */}
+          <ThemeToggle />
 
           <header className="sticky top-0 z-30 flex h-[82px] items-center justify-between border-b border-slate-200/80 bg-white/90 px-5 backdrop-blur-xl md:px-8">
             <div className="flex items-center gap-3">

@@ -1,8 +1,26 @@
+
 @import "tailwindcss";
 
+/* =====================================
+   LIGHT THEME - DEFAULT
+===================================== */
+
 :root {
-  --background: #ffffff;
+  --background: #f5f7fb;
   --foreground: #171717;
+
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+
+  --border: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,15 +30,162 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =====================================
+   DARK THEME
+===================================== */
+
+html[data-theme="dark"] {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+
+  --surface: #111c2e;
+  --surface-secondary: #172338;
+
+  --border: #263449;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+
+  color-scheme: dark;
+}
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* =====================================
+   DARK MODE - BACKGROUNDS
+===================================== */
+
+html[data-theme="dark"] [class~="bg-white"] {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme="dark"] [class~="bg-slate-50"],
+html[data-theme="dark"] [class~="bg-slate-50/50"] {
+  background-color: var(--surface-secondary) !important;
+}
+
+html[data-theme="dark"] [class~="bg-slate-100"] {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#f5f7fb]"] {
+  background-color: var(--background) !important;
+}
+
+/* Soft colored backgrounds */
+
+html[data-theme="dark"] [class~="bg-blue-50"],
+html[data-theme="dark"] [class~="bg-blue-50/70"] {
+  background-color: #172d4b !important;
+}
+
+html[data-theme="dark"] [class~="bg-violet-50"],
+html[data-theme="dark"] [class~="bg-violet-50/70"] {
+  background-color: #2a2148 !important;
+}
+
+html[data-theme="dark"] [class~="bg-amber-50"] {
+  background-color: #3b2c17 !important;
+}
+
+html[data-theme="dark"] [class~="bg-emerald-50"] {
+  background-color: #12382e !important;
+}
+
+html[data-theme="dark"] [class~="bg-rose-50"],
+html[data-theme="dark"] [class~="bg-red-50"] {
+  background-color: #3b1f2a !important;
+}
+
+/* =====================================
+   DARK MODE - TEXT
+===================================== */
+
+html[data-theme="dark"] [class~="text-slate-900"],
+html[data-theme="dark"] [class~="text-slate-800"] {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] [class~="text-slate-700"],
+html[data-theme="dark"] [class~="text-slate-600"] {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] [class~="text-slate-500"],
+html[data-theme="dark"] [class~="text-slate-400"] {
+  color: #94a3b8 !important;
+}
+
+/* =====================================
+   DARK MODE - BORDERS
+===================================== */
+
+html[data-theme="dark"] [class~="border-slate-100"],
+html[data-theme="dark"] [class~="border-slate-200"],
+html[data-theme="dark"] [class~="border-slate-200/80"],
+html[data-theme="dark"] [class~="border-slate-300"] {
+  border-color: var(--border) !important;
+}
+
+/* =====================================
+   DARK MODE - INPUTS
+===================================== */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="dark"] [class~="bg-slate-50"] input {
+  background: transparent;
+}
+
+/* =====================================
+   DARK MODE - HOVER STATES
+===================================== */
+
+html[data-theme="dark"] [class~="hover:bg-slate-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-100"]:hover {
+  background-color: #263449 !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-blue-50"]:hover {
+  background-color: #1e3a5f !important;
+}
+
+/* =====================================
+   SMOOTH THEME TRANSITION
+===================================== */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] main,
+html[data-theme="dark"] header,
+html[data-theme="dark"] section,
+html[data-theme="dark"] footer {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
