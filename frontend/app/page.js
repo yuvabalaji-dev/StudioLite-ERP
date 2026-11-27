@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   LayoutDashboard, Users, CalendarDays, ClipboardList,
   FolderKanban, CheckSquare, Building2, Wallet,
-  Bell, Search, Settings, ChevronDown, MoreHorizontal,
+  Bell, Search, ChevronDown, MoreHorizontal,
   Plus, Clock3, CircleCheck, TrendingUp, BriefcaseBusiness,
   Menu, X, FileText, MessageSquare, ChartNoAxesCombined,
   LogOut, UserCircle, ShieldCheck
@@ -40,6 +40,8 @@ export default function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const [currentTime, setCurrentTime] = useState(new Date());
+
   const [projectList, setProjectList] = useState([]);
   const [taskList, setTaskList] = useState([]);
   const [invoiceList, setInvoiceList] = useState([]);
@@ -54,6 +56,27 @@ export default function Dashboard() {
 
   const [loading, setLoading] = useState(true);
   const [apiError, setApiError] = useState("");
+
+  // DYNAMIC TIME
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 60000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const hour = currentTime.getHours();
+
+  const greeting =
+    hour >= 5 && hour < 12
+      ? "Good morning"
+      : hour >= 12 && hour < 17
+      ? "Good afternoon"
+      : hour >= 17 && hour < 21
+      ? "Good evening"
+      : "Good night";
 
   // LOGOUT
 
@@ -192,7 +215,7 @@ export default function Dashboard() {
 
   // FINANCE CALCULATIONS
 
-  const currentYear = new Date().getFullYear();
+  const currentYear = currentTime.getFullYear();
 
   const totalInvoiceAmount = Number(
     reports.finance?.total_invoice_amount || 0
@@ -323,35 +346,6 @@ export default function Dashboard() {
             </nav>
           </div>
 
-          {/* WORKSPACE SETTINGS */}
-
-          <div className="mt-auto p-5">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-blue-400/40 hover:bg-white/[0.08]">
-              <div className="mb-3 flex items-center gap-2">
-                <div className="rounded-lg bg-blue-500/20 p-2 text-blue-400">
-                  <Settings size={17} />
-                </div>
-                <span className="text-xs font-semibold">
-                  Workspace settings
-                </span>
-              </div>
-
-              <p className="text-[11px] leading-5 text-slate-400">
-                Manage your organization and preferences.
-              </p>
-
-              <button
-                onClick={() => setActive("Settings")}
-                className="mt-3 text-xs font-semibold text-blue-400 transition hover:text-blue-300"
-              >
-                Configure workspace →
-              </button>
-            </div>
-
-            <p className="mt-5 text-center text-[10px] text-slate-600">
-              STUDIO LITE ERP · VERSION 1.0.0
-            </p>
-          </div>
         </aside>
 
         {menuOpen && (
@@ -500,7 +494,7 @@ export default function Dashboard() {
                           onClick={handleLogout}
                           className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700"
                         >
-                          <div className="rounded-lg bg-red-50 p-2 transition group-hover:bg-red-100">
+                          <div className="rounded-lg bg-red-50 p-2">
                             <LogOut size={16} />
                           </div>
 
@@ -527,7 +521,7 @@ export default function Dashboard() {
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-blue-600">
-                  {new Date().toLocaleDateString("en-IN", {
+                  {currentTime.toLocaleDateString("en-IN", {
                     weekday: "long",
                     year: "numeric",
                     month: "long",
@@ -536,7 +530,7 @@ export default function Dashboard() {
                 </p>
 
                 <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-[30px]">
-                  Good morning, Administrator 👋
+                  {greeting}, Administrator 👋
                 </h1>
 
                 <p className="mt-1 text-sm text-slate-500">
